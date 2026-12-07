@@ -1252,6 +1252,15 @@ class ArrayDriverTest extends TestCase
         }
     }
 
+    public function test_it_handles_object_scopes_correctly()
+    {
+        Feature::define('object-scope', fn (object $scope) => true);
+
+        $this->assertSame([
+            'object-scope' => true,
+        ], Feature::for(new User(['id' => 1]))->all());
+    }
+
     public function test_it_handles_integer_scopes_correctly()
     {
         Feature::define(IntScopeFeature::class);

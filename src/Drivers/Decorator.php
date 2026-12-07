@@ -270,7 +270,7 @@ class Decorator implements CanListStoredFeatures, CanSetManyFeaturesForScopes, D
                 'resource',
                 'resource (closed)' => gettype($scope) === $typeName,
                 'NULL' => $this->canHandleNullScope($function),
-                'object' => $scope instanceof ($typeName),
+                'object' => $typeName === 'object' || $scope instanceof ($typeName),
                 'unknown type' => false,
             };
         }
